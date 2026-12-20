@@ -1,19 +1,37 @@
 package library.manangement.system.tester;
 
+import library.manangement.system.auth.UserAuthenticator;
+import library.manangement.system.searcher.*;
+
 import java.util.Date;
 import java.util.List;
 
 public class Tester {
     public List<BookCopy> searchBooksByBookName(String bookName) {
+        if(bookName == null) {
+            throw new IllegalArgumentException("Book name can't be null");
+        }
 
+        BookSearcher bookSearcher = new NameBasedBookSearcher(bookName);
+        return bookSearcher.search();
     }
 
     public List<BookCopy> searchBooksByAuthorNames(List<String> authorNames) {
+        if(authorNames == null || authorNames.isEmpty()) {
+            throw new IllegalArgumentException("Author names can't be null or empty");
+        }
 
+        BookSearcher bookSearcher = new AuthorBasedBookSearcher(authorNames);
+        return bookSearcher.search();
     }
 
-    public List<Member> searchMemberByMemberName(String memberName) {
+    public List<Member> searchMemberByMemberName(String memberName, String adminToken) throws IllegalAccessException {
+        if(!UserAuthenticator.isAdmin(adminToken)) {
+            throw new IllegalAccessException("Operation forbidden");
+        }
 
+        NameBasedMemberSearcher memberSearcher = new NameBasedMemberSearcher(memberName);
+        return memberSearcher.search();
     }
 
     public void addBook(String bookName, Date publicationDate,List<String> authors, String adminToken) {
