@@ -1,6 +1,9 @@
 package library.manangement.system.tester;
 
 import library.manangement.system.auth.UserAuthenticator;
+import library.manangement.system.book.BookCopy;
+import library.manangement.system.book.BookDetails;
+import library.manangement.system.id.IDGenerator;
 import library.manangement.system.searcher.*;
 
 import java.util.Date;
@@ -34,7 +37,8 @@ public class Tester {
         return memberSearcher.search();
     }
 
-    public void addBook(String bookName, Date publicationDate,List<String> authors, String adminToken) {
+    public void addBook(String bookName, Date publicationDate, List<String> authors, String adminToken) {
+        BookCopy bookCopy = new BookCopy(new BookDetails(bookName, publicationDate, authors), IDGenerator.getUniqueId());
 
     }
 
