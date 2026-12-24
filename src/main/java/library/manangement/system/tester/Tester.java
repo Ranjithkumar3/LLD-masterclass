@@ -4,6 +4,7 @@ import com.sun.tools.javac.util.StringUtils;
 import library.manangement.system.auth.UserAuthenticator;
 import library.manangement.system.book.BookCopy;
 import library.manangement.system.book.BookDetails;
+import library.manangement.system.dataaccessor.DBAccessor;
 import library.manangement.system.id.IDGenerator;
 import library.manangement.system.library.Library;
 import library.manangement.system.searcher.*;
@@ -45,7 +46,7 @@ public class Tester {
             throw new IllegalAccessException("Operation forbidden");
         }
         BookCopy bookCopy = new BookCopy(new BookDetails(bookName, publicationDate, authors), IDGenerator.getUniqueId());
-        Library library = new Library();
+        Library library = new Library(dbAccessor);
 
         library.addBook(bookCopy);
     }
@@ -60,7 +61,7 @@ public class Tester {
             throw new RuntimeException("No book copies found with id");
         }
 
-        Library library = new Library();
+        Library library = new Library(dbAccessor);
 
         library.deleteBook(bookCopies.get(0));
     }
@@ -75,7 +76,7 @@ public class Tester {
             throw new RuntimeException("No members found with id");
         }
 
-        Library library = new Library();
+        Library library = new Library(dbAccessor);
 
         library.blockMember(memberList.get(0));
     }
@@ -95,7 +96,7 @@ public class Tester {
             throw new RuntimeException("No members found with id");
         }
 
-        Library library = new Library();
+        Library library = new Library(dbAccessor);
         library.issueBook(bookCopies.get(0), memberList.get(0));
     }
 
@@ -114,7 +115,7 @@ public class Tester {
             throw new RuntimeException("No members found with id");
         }
 
-        Library library = new Library();
+        Library library = new Library(dbAccessor);
         library.submitBook(bookCopies.get(0), memberList.get(0));
     }
 
@@ -128,7 +129,7 @@ public class Tester {
             throw new IllegalStateException("No book copies found with id");
         }
 
-        Library library = new Library();
+        Library library = new Library(dbAccessor);
         return library.getBorrowerOfBook(bookCopies.get(0));
     }
 
