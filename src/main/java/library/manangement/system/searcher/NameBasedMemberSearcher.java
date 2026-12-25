@@ -1,6 +1,7 @@
 package library.manangement.system.searcher;
 
-import java.lang.reflect.Member;
+import library.manangement.system.user.Member;
+
 import java.util.List;
 
 public class NameBasedMemberSearcher implements MemberSearcher {

@@ -8,12 +8,14 @@ import library.manangement.system.dataaccessor.DBAccessor;
 import library.manangement.system.id.IDGenerator;
 import library.manangement.system.library.Library;
 import library.manangement.system.searcher.*;
+import library.manangement.system.user.Member;
 
-import java.lang.reflect.Member;
 import java.util.Date;
 import java.util.List;
 
 public class Tester {
+    private final Library library = new Library(new DBAccessor());
+
     public List<BookCopy> searchBooksByBookName(String bookName) {
         if(bookName == null) {
             throw new IllegalArgumentException("Book name can't be null");
@@ -46,7 +48,6 @@ public class Tester {
             throw new IllegalAccessException("Operation forbidden");
         }
         BookCopy bookCopy = new BookCopy(new BookDetails(bookName, publicationDate, authors), IDGenerator.getUniqueId());
-        Library library = new Library(dbAccessor);
 
         library.addBook(bookCopy);
     }
@@ -61,8 +62,6 @@ public class Tester {
             throw new RuntimeException("No book copies found with id");
         }
 
-        Library library = new Library(dbAccessor);
-
         library.deleteBook(bookCopies.get(0));
     }
 
@@ -75,8 +74,6 @@ public class Tester {
         if(memberList == null || memberList.size() == 0) {
             throw new RuntimeException("No members found with id");
         }
-
-        Library library = new Library(dbAccessor);
 
         library.blockMember(memberList.get(0));
     }
@@ -96,7 +93,6 @@ public class Tester {
             throw new RuntimeException("No members found with id");
         }
 
-        Library library = new Library(dbAccessor);
         library.issueBook(bookCopies.get(0), memberList.get(0));
     }
 
@@ -115,7 +111,6 @@ public class Tester {
             throw new RuntimeException("No members found with id");
         }
 
-        Library library = new Library(dbAccessor);
         library.submitBook(bookCopies.get(0), memberList.get(0));
     }
 
@@ -129,11 +124,10 @@ public class Tester {
             throw new IllegalStateException("No book copies found with id");
         }
 
-        Library library = new Library(dbAccessor);
-        return library.getBorrowerOfBook(bookCopies.get(0));
+        return library.getBorrower(bookCopies.get(0));
     }
 
     public List<BookCopy> getBooksBorrowedByMember(int memberId, String adminToken) {
-
+        return null;
     }
 }
