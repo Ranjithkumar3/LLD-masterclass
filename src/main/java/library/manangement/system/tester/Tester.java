@@ -1,6 +1,5 @@
 package library.manangement.system.tester;
 
-import com.sun.tools.javac.util.StringUtils;
 import library.manangement.system.auth.UserAuthenticator;
 import library.manangement.system.book.BookCopy;
 import library.manangement.system.book.BookDetails;
