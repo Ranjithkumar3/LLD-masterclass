@@ -1,0 +1,9 @@
+package designpatterns.factorypattern.factory;
+
+public class Tester {
+    public static void main(String[] args) {
+        CoffeeServer coffeeServer = new CoffeeServer(new CoffeeFactory());
+        Coffee coffee = coffeeServer.serveCoffee("espresso");
+        System.out.println(coffee);
+    }
+}
