@@ -1,4 +1,4 @@
-package designpatterns;
+package designpatterns.builderpattern;
 
 public class User {
     private final int id;

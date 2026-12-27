@@ -1,4 +1,4 @@
-package designpatterns;
+package designpatterns.builderpattern;
 
 public class Tester {
     public static void main(String[] args) {
