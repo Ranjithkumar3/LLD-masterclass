@@ -1,5 +1,7 @@
 package designpatterns.factorypattern.factory;
 
+import java.util.Stack;
+
 public class CoffeeFactory implements AbstractCoffeeFactory {
     @Override
     public Coffee getCoffee(String coffeeType) {
