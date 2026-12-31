@@ -113,7 +113,7 @@ Learner answer and review:
 | Pattern | Status |
 |---|---|
 | Strategy | Not Started |
-| Factory | Not Started |
+| Factory | Completed — receipt factory selects implementations; service depends on factory interface. Receipt content formatting remains a separate exercise refinement. |
 | Builder | Not Started |
 | State | Not Started |
 | Observer | Not Started |

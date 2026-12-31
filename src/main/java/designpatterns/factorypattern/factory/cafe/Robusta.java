@@ -1,6 +1,6 @@
-package designpatterns.factorypattern.factory;
+package designpatterns.factorypattern.factory.cafe;
 
-public class Espresso implements Coffee {
+public class Robusta implements Coffee {
     @Override
     public void brew() {
 

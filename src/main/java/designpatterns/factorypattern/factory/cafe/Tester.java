@@ -1,4 +1,4 @@
-package designpatterns.factorypattern.factory;
+package designpatterns.factorypattern.factory.cafe;
 
 public class Tester {
     public static void main(String[] args) {
