@@ -114,6 +114,7 @@ Learner answer and review:
 |---|---|
 | Strategy | Not Started |
 | Factory | Completed — receipt factory selects implementations; service depends on factory interface. Receipt content formatting remains a separate exercise refinement. |
+| Abstract Factory | In Progress — breakfast product families are defined; meal assembly does not yet use their products. |
 | Builder | Not Started |
 | State | Not Started |
 | Observer | Not Started |
