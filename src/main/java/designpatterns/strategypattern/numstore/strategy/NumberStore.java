@@ -22,8 +22,8 @@ public class NumberStore {
         return searchStrategy.search(x, numbers);
     }
 }
-//Negatives:
-//OCP violation
-//SRP violation Big bloated class
-//Tight coupling - This class knows impl details of every sort and search methods
+//Positives:
+//OCP - handled
+//SRP - handled
+//Tight coupling - handled
 
